@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Risk Universe — Circle Capital 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#f1f5f9;min-height:100vh;color:#1e293b}
+.header{background:#0f172a;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:36px;height:36px;background:#2563eb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.brand-tag{font-size:10px;color:#475569;letter-spacing:1.5px;text-transform:uppercase}
+.brand-name{font-size:15px;font-weight:700;color:#f8fafc}
+.back-btn{font-size:12px;color:#94a3b8;cursor:pointer;padding:7px 14px;border-radius:8px;border:1px solid #334155;background:none;display:flex;align-items:center;gap:6px}
+.back-btn:hover{background:#1e293b;color:#f8fafc}
+.hidden{display:none!important}
+.main{max-width:860px;margin:0 auto;padding:36px 20px}
+
+/* HOME */
+.home-intro{margin-bottom:32px}
+.home-intro h1{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:6px}
+.home-intro p{font-size:14px;color:#64748b}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hcard{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:32px 24px;cursor:pointer;text-align:center;transition:box-shadow .15s,border-color .15s}
+.hcard:hover{border-color:#2563eb;box-shadow:0 8px 24px rgba(37,99,235,.12)}
+.hcard-icon{font-size:36px;margin-bottom:16px}
+.hcard-title{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.hcard-desc{font-size:12px;color:#64748b;line-height:1.6}
+.hcard-btn{display:inline-block;margin-top:18px;padding:8px 20px;background:#0f172a;color:#fff;border-radius:8px;font-size:12px;font-weight:600}
+
+/* PAGE */
+.page-header{margin-bottom:28px;display:flex;align-items:center;justify-content:space-between}
+.page-header-left h2{font-size:20px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.page-header-left p{font-size:13px;color:#64748b}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:#fff;border-radius:12px;padding:20px;border:1px solid #e2e8f0}
+.kpi-num{font-size:32px;font-weight:700;color:#0f172a;line-height:1}
+.kpi-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-top:5px}
+.kpi-sub{font-size:12px;font-weight:600;margin-top:6px}
+
+/* PANELS */
+.panel{background:#fff;border-radius:12px;border:1px solid #e2e8f0;padding:24px;margin-bottom:16px}
+.panel-title{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.panel-sub{font-size:11px;font-weight:400;color:#94a3b8}
+
+/* BARS */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-label{font-size:11px;color:#64748b;width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:8px;background:#f1f5f9;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-val{font-size:11px;font-weight:700;color:#334155;width:26px;text-align:right}
+
+/* HEATMAP */
+.hm-outer{overflow-x:auto}
+.hm-table{border-collapse:separate;border-spacing:5px}
+.hm-table th{font-size:10px;color:#94a3b8;text-align:center;padding:4px 6px;font-weight:600}
+.hm-table td{width:80px;height:62px;text-align:center;vertical-align:middle;border-radius:10px;cursor:pointer;font-weight:700;border:none}
+.hm-table td:hover{opacity:.8}
+.hm-rl{font-size:10px;color:#64748b;text-align:right;padding-right:10px;font-weight:600;white-space:nowrap}
+.hm-cnt{font-size:20px;line-height:1}
+.hm-sc{font-size:10px;opacity:.7;margin-top:3px}
+.hm-empty{font-size:14px;opacity:.2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+/* TOP RISKS */
+.top-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f8fafc;cursor:pointer}
+.top-row:last-child{border-bottom:none}
+.top-row:hover .top-title{color:#2563eb}
+.top-rank{font-size:12px;font-weight:700;color:#cbd5e1;width:22px;flex-shrink:0}
+.top-badge{font-size:12px;font-weight:700;padding:4px 12px;border-radius:7px;flex-shrink:0;min-width:34px;text-align:center}
+.top-body{flex:1;min-width:0}
+.top-title{font-size:13px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-cat{font-size:11px;color:#94a3b8;margin-top:2px}
+.top-id{font-size:10px;color:#cbd5e1;flex-shrink:0}
+
+/* CATALOG */
+.search-wrap{position:relative;margin-bottom:14px}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:15px;pointer-events:none}
+.search-input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:13px;outline:none;background:#fff}
+.search-input:focus{border-color:#2563eb}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.fbtn{padding:7px 14px;border:1.5px solid #e2e8f0;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;background:#fff;color:#475569}
+.fbtn.on{background:#eff6ff;border-color:#2563eb;color:#2563eb}
+.cat-section{margin-bottom:22px}
+.cat-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid #f1f5f9}
+.cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cat-name{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.6px}
+.cat-cnt{font-size:11px;color:#94a3b8;background:#f8fafc;padding:2px 8px;border-radius:20px;border:1px solid #e2e8f0}
+.risk-cards{display:flex;flex-direction:column;gap:8px}
+.rcard{background:#fff;border-radius:10px;border:1px solid #e2e8f0;padding:14px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:12px}
+.rcard:hover{border-color:#93c5fd;box-shadow:0 2px 8px rgba(37,99,235,.07)}
+.rcard.ev{border-left:3px solid var(--sc)}
+.rcard-id{font-size:10px;font-weight:700;color:#cbd5e1;margin-bottom:6px}
+.rcard-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px}
+.rcard-title{font-size:13px;font-weight:600;color:#1e293b;margin-bottom:3px}
+.rcard-desc{font-size:11px;color:#94a3b8;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ASSESS */
+.prog-wrap{background:#fff;border-radius:10px;border:1px solid #e2e8f0;padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.prog-label{font-size:12px;color:#64748b;white-space:nowrap;font-weight:500}
+.prog-track{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:#2563eb;border-radius:3px}
+.prog-count{font-size:12px;font-weight:700;color:#1e293b;white-space:nowrap}
+.assess-list{display:flex;flex-direction:column;gap:7px}
+.aitem{background:#fff;border-radius:10px;border:1px solid #e2e8f0;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.aitem:hover{border-color:#93c5fd;box-shadow:0 2px 8px rgba(37,99,235,.07)}
+.aitem.ev{border-left:3px solid var(--sc)}
+.ai-left{flex:1;min-width:0}
+.ai-id{font-size:10px;font-weight:700;color:#cbd5e1;margin-bottom:2px}
+.ai-title{font-size:13px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-cat{font-size:11px;color:#94a3b8;margin-top:2px}
+.ai-right{text-align:right;flex-shrink:0}
+.ai-score{font-size:22px;font-weight:700}
+.ai-level{font-size:10px;font-weight:600;margin-top:2px}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal-head{padding:22px 22px 16px;border-bottom:1px solid #f1f5f9;position:sticky;top:0;background:#fff;z-index:1}
+.m-id{font-size:10px;font-weight:700;color:#94a3b8;letter-spacing:1.5px;margin-bottom:4px}
+.m-title{font-size:15px;font-weight:700;color:#0f172a;line-height:1.4;margin-bottom:4px}
+.m-cat{font-size:11px;color:#64748b}
+.modal-body{padding:20px 22px}
+.m-desc{font-size:13px;color:#475569;line-height:1.6;background:#f8fafc;border-radius:8px;padding:14px;margin-bottom:22px;border-left:3px solid #e2e8f0}
+.eval-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;margin-bottom:16px}
+.eval-row{margin-bottom:18px}
+.eval-label{font-size:13px;font-weight:600;color:#334155;margin-bottom:10px}
+.eval-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.eopt{border:1.5px solid #e2e8f0;border-radius:9px;padding:10px 4px;cursor:pointer;text-align:center;background:#fff}
+.eopt:hover{border-color:#93c5fd;background:#f8fbff}
+.eopt.sel{border-color:var(--c);background:var(--bg)}
+.eopt-n{font-size:15px;font-weight:700;color:#1e293b}
+.eopt-l{font-size:9px;color:#94a3b8;margin-top:3px;line-height:1.2}
+.result-box{background:#f8fafc;border-radius:10px;padding:16px;margin-top:14px;display:none;border:1px solid #e2e8f0}
+.result-box.show{display:block}
+.result-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.result-num{font-size:36px;font-weight:700}
+.result-lv{font-size:13px;font-weight:700;padding:6px 16px;border-radius:8px}
+.result-track{height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-bottom:5px}
+.result-fill{height:100%;border-radius:4px}
+.result-labs{display:flex;justify-content:space-between;font-size:10px;color:#94a3b8}
+.modal-foot{padding:14px 22px;border-top:1px solid #f1f5f9;display:flex;gap:10px;position:sticky;bottom:0;background:#fff}
+.btn{padding:10px 18px;border-radius:9px;font-size:13px;cursor:pointer;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-weight:600}
+.btn-p{background:#0f172a;color:#fff;border-color:#0f172a;flex:1}
+.btn-p:hover{background:#1e293b}
+.btn-d{color:#dc2626;border-color:#fecaca}
+.btn-d:hover{background:#fef2f2}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <div class="logo">CC</div>
+    <div>
+      <div class="brand-tag">Circle Capital 2026</div>
+      <div class="brand-name">Risk Universe</div>
+    </div>
+  </div>
+  <button class="back-btn hidden" id="back-btn" onclick="show('home')">&#8592; Inicio</button>
+</div>
+
+<div class="main">
+  <div id="v-home">
+    <div class="home-intro">
+      <h1>O que pretende fazer?</h1>
+      <p>Selecione uma opcao para comecar.</p>
+    </div>
+    <div class="home-grid">
+      <div class="hcard" onclick="show('dashboard')">
+        <div class="hcard-icon">&#128202;</div>
+        <div class="hcard-title">Dashboard</div>
+        <div class="hcard-desc">Resumo geral, heatmap e indicadores de risco.</div>
+        <div class="hcard-btn">Ver dashboard</div>
+      </div>
+      <div class="hcard" onclick="show('catalog')">
+        <div class="hcard-icon">&#128196;</div>
+        <div class="hcard-title">Catalogo de Riscos</div>
+        <div class="hcard-desc">Consulte e filtre todos os riscos por categoria.</div>
+        <div class="hcard-btn">Ver catalogo</div>
+      </div>
+      <div class="hcard" onclick="show('assess')">
+        <div class="hcard-icon">&#9989;</div>
+        <div class="hcard-title">Avaliar Riscos</div>
+        <div class="hcard-desc">Avalie probabilidade e impacto de cada risco.</div>
+        <div class="hcard-btn">Comecar avaliacao</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-dashboard" class="hidden">
+    <div class="page-header">
+      <div class="page-header-left"><h2>Dashboard</h2><p>Visao geral do universo de riscos.</p></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi" id="kpi-total"></div>
+      <div class="kpi" id="kpi-cov"></div>
+      <div class="kpi" id="kpi-avg"></div>
+      <div class="kpi" id="kpi-crit"></div>
+    </div>
+    <div class="panel"><div class="panel-title">Riscos por categoria <span class="panel-sub">numero total</span></div><div id="bar-chart"></div></div>
+    <div class="panel"><div class="panel-title">Distribuicao por nivel <span class="panel-sub">riscos avaliados</span></div><div id="level-dist"></div></div>
+    <div class="panel"><div class="panel-title">Heatmap — Probabilidade x Impacto <span class="panel-sub">clique para ver risco</span></div><div id="heatmap-wrap" class="hm-outer"></div></div>
+    <div class="panel"><div class="panel-title">Top riscos <span class="panel-sub">por score</span></div><div id="top-risks"></div></div>
+  </div>
+
+  <div id="v-catalog" class="hidden">
+    <div class="page-header"><div class="page-header-left"><h2>Catalogo de Riscos</h2><p>78 riscos organizados por categoria.</p></div></div>
+    <div class="search-wrap"><span class="search-icon">&#128269;</span><input class="search-input" id="srch" placeholder="Pesquisar por ID, titulo ou descricao..." oninput="renderCatalog()"/></div>
+    <div class="filters" id="cat-filters"></div>
+    <div id="catalog-body"></div>
+  </div>
+
+  <div id="v-assess" class="hidden">
+    <div class="page-header"><div class="page-header-left"><h2>Avaliar Riscos</h2><p>Clique num risco para atribuir probabilidade e impacto.</p></div></div>
+    <div class="prog-wrap">
+      <div class="prog-label">Progresso</div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="prog-count" id="prog-count">0 / 78</div>
+    </div>
+    <div class="assess-list" id="assess-body"></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay" onclick="closeModalOverlay(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="m-id" id="m-id"></div>
+      <div class="m-title" id="m-title"></div>
+      <div class="m-cat" id="m-cat"></div>
+    </div>
+    <div class="modal-body">
+      <div class="m-desc" id="m-desc"></div>
+      <div class="eval-title">Avaliacao de risco</div>
+      <div class="eval-row"><div class="eval-label">Probabilidade</div><div class="eval-opts" id="prob-opts"></div></div>
+      <div class="eval-row"><div class="eval-label">Impacto</div><div class="eval-opts" id="imp-opts"></div></div>
+      <div class="result-box" id="result-box">
+        <div class="result-top">
+          <div><div style="font-size:11px;color:#64748b;margin-bottom:2px">Score (Prob x Impacto)</div><div class="result-num" id="res-num"></div></div>
+          <div class="result-lv" id="res-lv"></div>
+        </div>
+        <div class="result-track"><div class="result-fill" id="res-fill"></div></div>
+        <div class="result-labs"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-d" onclick="clearEval()">Limpar</button>
+      <button class="btn btn-p" onclick="saveEval()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var RISKS=[
+  {id:"R.01",title:"Incorrecoes nos relatorios financeiros",desc:"Incorrecoes nos relatorios financeiros devido a procedimentos internos ou aplicacao inadequada das normas contabilisticas",cat:"Risco Operacional"},
+  {id:"R.02",title:"Insuficiencia de competencias ou responsabilidades pouco claras",desc:"Insuficiencia de competencias ou falta de clareza nas responsabilidades atribuidas",cat:"Risco Operacional"},
+  {id:"R.03",title:"Contratacao de colaboradores inexperientes ou nao qualificados",desc:"Contratacao de colaboradores inexperientes comprometendo a execucao adequada das funcoes",cat:"Risco Operacional"},
+  {id:"R.04",title:"Perda de colaboradores-chave ou elevada rotatividade",desc:"Perda de colaboradores-chave afetando a continuidade do negocio e a preservacao do conhecimento interno",cat:"Risco Operacional"},
+  {id:"R.05",title:"Deficiencias na gestao de dados",desc:"Recolha, armazenamento ou conservacao de dados insuficientes ou inadequados afetando a fiabilidade da informacao",cat:"Risco Operacional"},
+  {id:"R.06",title:"Perda ou acesso indevido a dados",desc:"Perda parcial ou total de dados devido a infraestrutura de IT ineficaz ou acesso indevido por terceiros",cat:"Risco Operacional"},
+  {id:"R.07",title:"Atos intencionais de colaboradores (fraude, corrupcao)",desc:"Ato intencional de colaborador com proposito de obter beneficios proprios implicando perda de ativos",cat:"Risco Operacional"},
+  {id:"R.08",title:"Acidentes de trabalho e riscos para saude e seguranca",desc:"Acidentes de trabalho ou comprometimento da saude e seguranca dos colaboradores",cat:"Risco Operacional"},
+  {id:"R.09",title:"Acesso nao autorizado aos escritorios",desc:"Acesso nao autorizado por falta de seguranca fisica",cat:"Risco Operacional"},
+  {id:"R.10",title:"Destruicao, extravio ou roubo de documentacao oficial",desc:"Destruicao, extravio, furto ou roubo de documentos oficiais, contratos, procuracoes",cat:"Risco Operacional"},
+  {id:"R.11",title:"Divulgacao indevida de informacao confidencial",desc:"Utilizacao indevida ou divulgacao nao autorizada de informacao confidencial da empresa",cat:"Risco Operacional"},
+  {id:"R.12",title:"Falhas na gestao de fluxos de caixa e liquidez",desc:"Falhas na gestao de fluxos de caixa incluindo planeamento inadequado de entradas e saidas",cat:"Risco Financeiro"},
+  {id:"R.13",title:"Erro humano no sistema Creditcover",desc:"Erro humano na insercao ou validacao de dados no Creditcover comprometendo a analise de risco de credito",cat:"Risco Operacional"},
+  {id:"R.14",title:"Erros na avaliacao de ativos (VLA)",desc:"Erros na avaliacao do investimento afetando o calculo do Valor Liquido dos Ativos dos Fundos",cat:"Risco de Mercado"},
+  {id:"R.15",title:"Concentracao de risco numa unica entidade ou socio",desc:"Perdas financeiras devido a concentracao do risco na mesma entidade ou socio",cat:"Risco Financeiro"},
+  {id:"R.16",title:"Incumprimento no pagamento de creditos",desc:"Possibilidade de perdas financeiras por incumprimento no pagamento dos creditos",cat:"Risco Financeiro"},
+  {id:"R.17",title:"Alavancagem financeira e impacto em liquidez",desc:"Exposicao a risco amplificado por alavancagem com risco de liquidez e taxa de juro",cat:"Risco Financeiro"},
+  {id:"R.18",title:"Investimento em ativos de credito iliquidos",desc:"Risco inerente ao investimento em ativos menos liquidos e dificuldade de converter em dinheiro",cat:"Risco Financeiro"},
+  {id:"R.19",title:"Parcerias com investidores de ma reputacao",desc:"Celebrar negocios com investidores de ma reputacao ou praticas questionaveis",cat:"Risco Reputacional"},
+  {id:"R.20",title:"Publicidade negativa por reclamacoes e litigios",desc:"Publicidade negativa decorrente de reclamacoes internas ou externas e acoes judiciais",cat:"Risco Reputacional"},
+  {id:"R.21",title:"Infracoes legais por fornecedores ou parceiros",desc:"Praticas de corrupcao ou infracoes legais por fornecedores ou parceiros de negocio",cat:"Risco Legal e Compliance"},
+  {id:"R.22",title:"Alteracoes da legislacao fiscal",desc:"Probabilidade de alteracao da legislacao fiscal com impactos significativos na atividade",cat:"Risco Legal e Fiscal"},
+  {id:"R.23",title:"Processos judiciais contra a Sociedade Gestora",desc:"Processos judiciais ou contraordenacionais contra a Sociedade Gestora",cat:"Risco Legal"},
+  {id:"R.24",title:"Perda de retorno real devido a inflacao",desc:"Diminuicao de retorno de investimentos como resultado da inflacao",cat:"Risco de Mercado"},
+  {id:"R.25",title:"Conflitos de interesses internos e externos",desc:"Conflito de interesses de membros do CA ou colaboradores com impacto negativo na Sociedade",cat:"Risco de Governacao"},
+  {id:"R.26",title:"Incumprimento legal e regulamentar",desc:"Nao cumprimento de leis e regulamentos com impactos reputacionais e financeiros",cat:"Risco Legal e Compliance"},
+  {id:"R.27",title:"Realizacao de investimentos nao autorizados",desc:"Risco de investimentos nao autorizados por incumprimento da politica de investimento",cat:"Risco Operacional"},
+  {id:"R.28",title:"Fraude fiscal e precos de transferencia",desc:"Risco de fraude fiscal por violacao das normas de controlo de precos de transferencia",cat:"Risco Legal e Fiscal"},
+  {id:"R.29",title:"Alteracoes regulatorias (DORA, ESG, PBCFT)",desc:"Risco de alteracoes regulatorias significativas em materia financeira ou tecnologica",cat:"Risco Regulatorio"},
+  {id:"R.30",title:"Deterioracao da reputacao institucional",desc:"Impacto adverso na reputacao por percepcoes negativas de investidores ou reguladores",cat:"Risco Reputacional"},
+  {id:"R.31",title:"Impacto de decisoes politicas no setor financeiro",desc:"Risco do setor financeiro sofrer impactos negativos com decisoes politicas",cat:"Risco Estrategico"},
+  {id:"R.32",title:"Incumprimento do RGPD e legislacao de privacidade",desc:"Incumprimento do RGPD resultando em sancoes regulatorias e restricoes a atividade",cat:"Risco Legal e Compliance"},
+  {id:"R.33",title:"Morte subita ou doenca grave de membro do CA",desc:"Risco de morte subita ou doenca grave afetando a eficacia de gestao",cat:"Risco Estrategico"},
+  {id:"R.34",title:"Interrupcao da atividade por falhas operacionais",desc:"Risco de interrupcao da atividade por avarias em servidores ou indisponibilidade de colaboradores",cat:"Risco Operacional"},
+  {id:"R.35",title:"Falha de infraestruturas criticas nacionais",desc:"Falha em infraestruturas criticas nacionais fora do controlo da Empresa",cat:"Risco Sistemico"},
+  {id:"R.36",title:"Eventos epidemicos ou pandemicos",desc:"Ocorrencia de eventos de saude publica colocando em risco colaboradores",cat:"Risco Sistemico"},
+  {id:"R.37",title:"Catastrofes naturais ou pandemias globais",desc:"Catastrofes naturais ou pandemias com efeitos sistemicos sobre mercados financeiros",cat:"Risco Sistemico"},
+  {id:"R.38",title:"Terrorismo, guerra ou conflitos armados",desc:"Risco de atos de terrorismo ou guerra com impacto severo na atividade",cat:"Risco Geopolitico"},
+  {id:"R.39",title:"Crise financeira global ou colapso sistemico",desc:"Risco de colapso sistemico que comprometa a liquidez e confianca no sistema",cat:"Risco Sistemico"},
+  {id:"R.40",title:"Ataques ciberneticos e incidentes de ciberseguranca",desc:"Ataques ciberneticos incluindo malware, phishing e ransomware comprometendo a informacao",cat:"Risco Operacional"},
+  {id:"R.41",title:"Inventario de ativos TIC obsoleto",desc:"Desatualizacao do inventario de ativos de TIC originando falhas na identificacao de vulnerabilidades",cat:"Risco Operacional"},
+  {id:"R.42",title:"Falhas em fornecedores externos criticos de TIC",desc:"Falha nos servicos de fornecedores externos criticos como cloud ou software core",cat:"Risco Operacional"},
+  {id:"R.43",title:"Extravio ou acesso indevido a documentacao de suporte",desc:"Extravio ou acesso indevido a documentacao comprometendo confidencialidade da informacao",cat:"Risco Operacional"},
+  {id:"R.44",title:"Falhas no processamento de dados e infraestrutura",desc:"Falhas no processamento de dados ou degradacao da infraestrutura tecnologica",cat:"Risco Operacional"},
+  {id:"R.45",title:"Incumprimento regulatorio em TIC e Ciberseguranca",desc:"Incumprimento de requisitos legais em TIC, Ciberseguranca e Protecao de Dados",cat:"Risco Legal e Compliance"},
+  {id:"R.46",title:"Dependencia de sistemas tecnologicos obsoletos",desc:"Dependencia de infraestruturas obsoletas aumentando a vulnerabilidade a falhas",cat:"Risco Operacional"},
+  {id:"R.47",title:"Insuficiencia de recursos humanos em TIC",desc:"Falta de recursos humanos qualificados em TIC por rotatividade ou dificuldades de recrutamento",cat:"Risco Operacional"},
+  {id:"R.48",title:"Comportamentos internos que comprometem a seguranca",desc:"Comportamentos internos intencionais ou nao que comprometam a seguranca da informacao",cat:"Risco Operacional"},
+  {id:"R.49",title:"Forte dependencia de fornecedores externos",desc:"Dependencia de fornecedores criticos cuja falha pode provocar interrupcoes na atividade",cat:"Risco Operacional"},
+  {id:"R.50",title:"Falta de segregacao entre ambientes de producao e testes",desc:"Inexistencia de segregacao entre ambientes gerando riscos de seguranca e compliance",cat:"Risco Operacional"},
+  {id:"R.51",title:"Erros humanos em processos criticos de TIC",desc:"Falhas humanas em processos criticos como administracao de sistemas ou bases de dados",cat:"Risco Operacional"},
+  {id:"R.52",title:"Impacto negativo sobre fatores ESG",desc:"Risco de acoes ou omissoes com impacto negativo sobre fatores de Sustentabilidade ESG",cat:"Risco ESG"},
+  {id:"R.53",title:"Impacto ambiental negativo das atividades de investimento",desc:"Acoes com impacto negativo sobre o meio ambiente e viabilidade dos investimentos",cat:"Risco ESG"},
+  {id:"R.54",title:"Impacto social negativo",desc:"Impacto negativo das atividades de investimento sobre comunidades e direitos humanos",cat:"Risco ESG"},
+  {id:"R.55",title:"Impactos negativos em governacao e etica",desc:"Impacto negativo na estrutura de governacao e comportamento etico da Sociedade Gestora",cat:"Risco ESG"},
+  {id:"R.56",title:"Turnover de colaboradores",desc:"Turnover com impacto na operativa por falta de politicas efetivas de retencao",cat:"Risco Operacional"},
+  {id:"R.57",title:"Modelo de negocios inadequado ao mercado",desc:"Modelo de negocio em contraciclo com as tendencias do mercado gerando perda competitiva",cat:"Risco Estrategico"},
+  {id:"R.58",title:"Nao obtencao dos resultados estrategicos",desc:"Resultados abaixo dos objetivos estrategicos gerando reducao na rentabilidade",cat:"Risco Estrategico"},
+  {id:"R.59",title:"Perdas por concentracao excessiva de setor",desc:"Nao diversificacao adequada dos investimentos podendo levar a reducao de performance",cat:"Risco Financeiro"},
+  {id:"R.60",title:"Regulamentos que inviabilizem produtos",desc:"Alteracoes legais que limitem o escopo de atuacao e comercializacao dos produtos",cat:"Risco Regulatorio"},
+  {id:"R.61",title:"Perda financeira por fraudes internas ou externas",desc:"Atividades em desacordo com o Codigo de Conduta gerando ganhos pessoais indevidos",cat:"Risco Financeiro"},
+  {id:"R.62",title:"Processo sucessorio inadequado",desc:"Planeamento de sucessao para posicoes estrategicas nao estruturado ou sem reposicao viavel",cat:"Risco Operacional"},
+  {id:"R.63",title:"Plano de Marketing nao atinge objetivos",desc:"Campanhas de Marketing desalinhadas com objetivos estrategicos ou planos comerciais",cat:"Risco Comercial"},
+  {id:"R.64",title:"Produtos e servicos inadequados ao negocio",desc:"Produtos oferecidos nao atendem aos objetivos estrategicos e oportunidades de mercado",cat:"Risco Comercial"},
+  {id:"R.65",title:"Planeamento financeiro desalinhado",desc:"Planeamento de custos e receitas em desacordo com objetivos estrategicos",cat:"Risco Financeiro"},
+  {id:"R.66",title:"Nao cumprimento do Direito do Trabalho",desc:"Gestao de recursos humanos inadequada ou em desconformidade com a legislacao laboral",cat:"Risco Legal e Compliance"},
+  {id:"R.67",title:"Nao cumprimento da faturacao orcamentada",desc:"Resultados abaixo do planeado por incumprimento da faturacao prevista",cat:"Risco Financeiro"},
+  {id:"R.68",title:"Pagamento incorreto de impostos",desc:"Impostos pagos de forma incorreta ou em desacordo com a legislacao vigente",cat:"Risco Legal e Fiscal"},
+  {id:"R.69",title:"Processamento de salarios incorreto",desc:"Processamento salarial incorreto ou em desacordo com a legislacao vigente",cat:"Risco Operacional"},
+  {id:"R.70",title:"Desenvolvimento inadequado de profissionais",desc:"Processo de avaliacao e desempenho que nao atende as necessidades de desenvolvimento",cat:"Risco Operacional"},
+  {id:"R.71",title:"Insatisfacao do cliente",desc:"Resultados de rentabilidade abaixo do planeado levando a insatisfacao dos clientes",cat:"Risco Reputacional"},
+  {id:"R.72",title:"Lancamento de produtos em desacordo com a legislacao",desc:"Sancoes por comercializacao de produtos sem atendimento as regulacoes vigentes",cat:"Risco Legal e Compliance"},
+  {id:"R.73",title:"Planeamento estrategico desajustado",desc:"Desajuste do planeamento estrategico originando nao consecucao dos objetivos",cat:"Risco Estrategico"},
+  {id:"R.74",title:"Nao cumprimento do objetivo de custos",desc:"Resultados abaixo do planeado por incumprimento de custos previstos no orcamento",cat:"Risco Financeiro"},
+  {id:"R.75",title:"Desistencia do cliente",desc:"Preco ou perfil de risco nao alinhado com expectativas pode levar a desistencia",cat:"Risco Comercial"},
+  {id:"R.76",title:"Incumprimento de pedidos da CMVM",desc:"Eventual incumprimento na resposta a solicitacoes efetuadas pela CMVM",cat:"Risco Legal e Compliance"},
+  {id:"R.77",title:"Nao cumprimento de prazos de reporte",desc:"Nao cumprimento do prazo no envio de reportes a CMVM e Banco de Portugal",cat:"Risco Operacional"},
+  {id:"R.78",title:"Documentos de clientes desatualizados",desc:"Documentos desatualizados com implicacoes em acoes supervisivas da CMVM ou auditorias",cat:"Risco Operacional"}
+];
+
+var CAT_COLORS={"Risco Operacional":"#2563eb","Risco Financeiro":"#d97706","Risco de Mercado":"#7c3aed","Risco Reputacional":"#db2777","Risco Legal e Compliance":"#0891b2","Risco Legal e Fiscal":"#0891b2","Risco Legal":"#0891b2","Risco de Governacao":"#6366f1","Risco Estrategico":"#ea580c","Risco Sistemico":"#64748b","Risco Geopolitico":"#be123c","Risco Regulatorio":"#0d9488","Risco ESG":"#16a34a","Risco Comercial":"#ca8a04"};
+var PROB_LABELS=["Raro","Improvavel","Possivel","Provavel","Quase certo"];
+var IMP_LABELS=["Insignif.","Menor","Moderado","Grave","Critico"];
+var LEVEL_CFG=[{max:4,label:"Baixo",color:"#16a34a",bg:"#dcfce7"},{max:9,label:"Medio",color:"#d97706",bg:"#fef3c7"},{max:16,label:"Elevado",color:"#dc2626",bg:"#fee2e2"},{max:25,label:"Critico",color:"#7c3aed",bg:"#ede9fe"}];
+
+var evaluations={};
+var currentRisk=null;
+var currentView="home";
+var activeFilters=[];
+
+function getCatColor(c){return CAT_COLORS[c]||"#94a3b8";}
+function getLevel(s){for(var i=0;i<LEVEL_CFG.length;i++)if(s<=LEVEL_CFG[i].max)return LEVEL_CFG[i];return LEVEL_CFG[3];}
+function hmColor(s){if(!s)return{bg:"#f8fafc",c:"#e2e8f0"};if(s<=4)return{bg:"#dcfce7",c:"#15803d"};if(s<=9)return{bg:"#fef9c3",c:"#a16207"};if(s<=16)return{bg:"#fee2e2",c:"#b91c1c"};return{bg:"#ede9fe",c:"#6d28d9"};}
+
+function show(view){
+  currentView=view;
+  ["home","dashboard","catalog","assess"].forEach(function(v){
+    document.getElementById("v-"+v).classList.toggle("hidden",v!==view);
+  });
+  document.getElementById("back-btn").classList.toggle("hidden",view==="home");
+  if(view==="dashboard")renderDashboard();
+  if(view==="catalog")renderCatalog();
+  if(view==="assess")renderAssess();
+}
+
+function renderDashboard(){
+  var total=RISKS.length;
+  var evList=RISKS.filter(function(r){return evaluations[r.id];});
+  var scores=evList.map(function(r){return evaluations[r.id].prob*evaluations[r.id].imp;});
+  var ev=evList.length;
+  var avg=scores.length?(scores.reduce(function(a,b){return a+b;},0)/scores.length).toFixed(1):"—";
+  var crit=scores.filter(function(s){return s>16;}).length;
+  var cov=Math.round(ev/total*100);
+  document.getElementById("kpi-total").innerHTML='<div class="kpi-num">'+total+'</div><div class="kpi-label">Total de riscos</div>';
+  document.getElementById("kpi-cov").innerHTML='<div class="kpi-num">'+cov+'%</div><div class="kpi-label">Cobertura</div><div class="kpi-sub" style="color:#2563eb">'+ev+' avaliados</div>';
+  document.getElementById("kpi-avg").innerHTML='<div class="kpi-num">'+avg+'</div><div class="kpi-label">Score medio</div><div class="kpi-sub" style="color:#64748b">max 25</div>';
+  document.getElementById("kpi-crit").innerHTML='<div class="kpi-num" style="color:#7c3aed">'+crit+'</div><div class="kpi-label">Criticos</div><div class="kpi-sub" style="color:#7c3aed">score acima de 16</div>';
+  var bycat={};RISKS.forEach(function(r){bycat[r.cat]=(bycat[r.cat]||0)+1;});
+  var scat=Object.keys(bycat).sort(function(a,b){return bycat[b]-bycat[a];});
+  var maxC=Math.max.apply(null,scat.map(function(c){return bycat[c];}));
+  var bhtml="";scat.forEach(function(cat){var pct=Math.round(bycat[cat]/maxC*100);bhtml+='<div class="bar-row"><div class="bar-label" title="'+cat+'">'+cat+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+getCatColor(cat)+'"></div></div><div class="bar-val">'+bycat[cat]+'</div></div>';});
+  document.getElementById("bar-chart").innerHTML=bhtml;
+  var lc={LOW:0,MEDIUM:0,HIGH:0,CRITICAL:0,NONE:0};
+  RISKS.forEach(function(r){var e=evaluations[r.id];if(!e){lc.NONE++;return;}var s=e.prob*e.imp;if(s<=4)lc.LOW++;else if(s<=9)lc.MEDIUM++;else if(s<=16)lc.HIGH++;else lc.CRITICAL++;});
+  var ldefs=[["CRITICAL","Critico","#7c3aed"],["HIGH","Elevado","#dc2626"],["MEDIUM","Medio","#d97706"],["LOW","Baixo","#16a34a"],["NONE","Por avaliar","#e2e8f0"]];
+  var lhtml="";ldefs.forEach(function(d){if(!lc[d[0]])return;var pct=Math.round(lc[d[0]]/total*100);lhtml+='<div class="bar-row"><div class="bar-label">'+d[1]+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+d[2]+'"></div></div><div class="bar-val">'+lc[d[0]]+'</div></div>';});
+  document.getElementById("level-dist").innerHTML=lhtml||'<div style="color:#94a3b8;font-size:13px;padding:8px 0">Ainda sem riscos avaliados.</div>';
+  var grid={};for(var p=1;p<=5;p++)for(var i=1;i<=5;i++)grid[p+"-"+i]=[];
+  RISKS.forEach(function(r){var e=evaluations[r.id];if(e&&e.prob&&e.imp)grid[e.prob+"-"+e.imp].push(r);});
+  var pL=["Quase certo","Provavel","Possivel","Improvavel","Raro"];
+  var iL=["Insig.","Menor","Moder.","Grave","Critico"];
+  var hhtml='<table class="hm-table"><thead><tr><th></th>';
+  for(var i=1;i<=5;i++)hhtml+='<th>'+i+'<br><span style="font-weight:400;font-size:9px">'+iL[i-1]+'</span></th>';
+  hhtml+='</tr></thead><tbody>';
+  for(var p=5;p>=1;p--){
+    hhtml+='<tr><td class="hm-rl">'+p+' '+pL[5-p]+'</td>';
+    for(var i=1;i<=5;i++){
+      var s=p*i;var items=grid[p+"-"+i];var cfg=hmColor(items.length?s:0);
+      var ids=items.map(function(r){return r.id;}).join(",");
+      hhtml+='<td style="background:'+cfg.bg+';color:'+cfg.c+'" onclick="hmClick(\''+ids+'\')" title="Score '+s+'">'+(items.length?'<div class="hm-cnt">'+items.length+'</div><div class="hm-sc">'+s+'</div>':'<div class="hm-empty">'+s+'</div>')+'</td>';
+    }
+    hhtml+='</tr>';
+  }
+  hhtml+='</tbody></table><div class="legend">';
+  [["#dcfce7","#15803d","Baixo"],["#fef9c3","#a16207","Medio"],["#fee2e2","#b91c1c","Elevado"],["#ede9fe","#6d28d9","Critico"]].forEach(function(l){hhtml+='<div class="legend-item"><div class="legend-dot" style="background:'+l[0]+';border:1px solid '+l[1]+'"></div>'+l[2]+'</div>';});
+  hhtml+='</div>';
+  document.getElementById("heatmap-wrap").innerHTML=hhtml;
+  var topList=evList.slice().sort(function(a,b){return(evaluations[b.id].prob*evaluations[b.id].imp)-(evaluations[a.id].prob*evaluations[a.id].imp);}).slice(0,6);
+  if(!topList.length){document.getElementById("top-risks").innerHTML='<div style="text-align:center;padding:24px;color:#94a3b8;font-size:13px">Ainda sem riscos avaliados. Va a <b>Avaliar Riscos</b> para comecar.</div>';return;}
+  var thtml="";topList.forEach(function(r,i){var e=evaluations[r.id];var sc=e.prob*e.imp;var lv=getLevel(sc);thtml+='<div class="top-row" onclick="openModal(\''+r.id+'\')">'+'<div class="top-rank">'+(i+1)+'</div>'+'<div class="top-badge" style="background:'+lv.bg+';color:'+lv.color+'">'+sc+'</div>'+'<div class="top-body"><div class="top-title">'+r.title+'</div><div class="top-cat" style="color:'+getCatColor(r.cat)+'">'+r.cat+'</div></div>'+'<div class="top-id">'+r.id+'</div>'+'</div>';});
+  document.getElementById("top-risks").innerHTML=thtml;
+}
+
+function hmClick(ids){if(!ids)return;var arr=ids.split(",").filter(Boolean);if(!arr.length)return;openModal(arr[0]);}
+
+function getCategories(){var c={};RISKS.forEach(function(r){c[r.cat]=true;});return Object.keys(c).sort();}
+function toggleFilter(cat){var i=activeFilters.indexOf(cat);if(i>=0)activeFilters.splice(i,1);else activeFilters.push(cat);renderCatalog();}
+function clearFilters(){activeFilters=[];renderCatalog();}
+
+function renderCatalog(){
+  var q=(document.getElementById("srch")||{value:""}).value.toLowerCase();
+  var risks=RISKS.filter(function(r){var mc=activeFilters.length===0||activeFilters.indexOf(r.cat)>=0;var mq=!q||r.title.toLowerCase().indexOf(q)>=0||r.id.toLowerCase().indexOf(q)>=0||r.desc.toLowerCase().indexOf(q)>=0;return mc&&mq;});
+  var fhtml='<button class="fbtn'+(activeFilters.length===0?" on":"")+'" onclick="clearFilters()">Todos</button>';
+  getCategories().forEach(function(c){var on=activeFilters.indexOf(c)>=0;fhtml+='<button class="fbtn'+(on?" on":"")+'" onclick="toggleFilter(\''+c+'\')" style="'+(on?"border-color:"+getCatColor(c)+";color:"+getCatColor(c):"")+'">'+c+'</button>';});
+  document.getElementById("cat-filters").innerHTML=fhtml;
+  var bycat={};risks.forEach(function(r){if(!bycat[r.cat])bycat[r.cat]=[];bycat[r.cat].push(r);});
+  var html="";
+  Object.keys(bycat).sort().forEach(function(cat){
+    var color=getCatColor(cat);
+    html+='<div class="cat-section"><div class="cat-hdr"><div class="cat-dot" style="background:'+color+'"></div><div class="cat-name">'+cat+'</div><div class="cat-cnt">'+bycat[cat].length+'</div></div><div class="risk-cards">';
+    bycat[cat].forEach(function(r){
+      var e=evaluations[r.id];var sh="";var es="";
+      if(e){var sc=e.prob*e.imp;var lv=getLevel(sc);sh='<div class="rcard-badge" style="background:'+lv.bg+';color:'+lv.color+'">'+sc+'</div>';es='style="--sc:'+lv.color+'"';}
+      html+='<div class="rcard'+(e?" ev":"")+'" '+es+' onclick="openModal(\''+r.id+'\')">'+'<div><div class="rcard-id">'+r.id+'</div>'+sh+'</div>'+'<div style="flex:1;min-width:0"><div class="rcard-title">'+r.title+'</div><div class="rcard-desc">'+r.desc+'</div></div>'+'</div>';
+    });
+    html+='</div></div>';
+  });
+  document.getElementById("catalog-body").innerHTML=html||'<div style="text-align:center;padding:40px;color:#94a3b8">Nenhum resultado</div>';
+}
+
+function renderAssess(){
+  var ev=RISKS.filter(function(r){return evaluations[r.id];}).length;
+  var pct=Math.round(ev/RISKS.length*100);
+  document.getElementById("prog-fill").style.width=pct+"%";
+  document.getElementById("prog-count").textContent=ev+" / "+RISKS.length;
+  var sorted=RISKS.slice().sort(function(a,b){var sa=evaluations[a.id]?evaluations[a.id].prob*evaluations[a.id].imp:0;var sb=evaluations[b.id]?evaluations[b.id].prob*evaluations[b.id].imp:0;return sb-sa;});
+  var html="";
+  sorted.forEach(function(r){
+    var e=evaluations[r.id];
+    var sh='<div class="ai-score" style="color:#e2e8f0">—</div><div class="ai-level" style="color:#94a3b8">Por avaliar</div>';var es="";
+    if(e){var sc=e.prob*e.imp;var lv=getLevel(sc);sh='<div class="ai-score" style="color:'+lv.color+'">'+sc+'</div><div class="ai-level" style="color:'+lv.color+'">'+lv.label+'</div>';es='style="--sc:'+lv.color+'"';}
+    html+='<div class="aitem'+(e?" ev":"")+'" '+es+' onclick="openModal(\''+r.id+'\')">'+'<div class="ai-left"><div class="ai-id">'+r.id+'</div><div class="ai-title">'+r.title+'</div><div class="ai-cat" style="color:'+getCatColor(r.cat)+'">'+r.cat+'</div></div>'+'<div class="ai-right">'+sh+'</div>'+'</div>';
+  });
+  document.getElementById("assess-body").innerHTML=html;
+}
+
+function openModal(id){
+  var r=RISKS.find(function(x){return x.id===id;});if(!r)return;
+  currentRisk=id;
+  document.getElementById("m-id").textContent=r.id;
+  document.getElementById("m-title").textContent=r.title;
+  document.getElementById("m-cat").textContent=r.cat;
+  document.getElementById("m-desc").textContent=r.desc;
+  renderEvalOpts();
+  document.getElementById("overlay").classList.remove("hidden");
+}
+function renderEvalOpts(){
+  var ev=evaluations[currentRisk]||{};
+  var pal=["#16a34a","#84cc16","#d97706","#ea580c","#dc2626"];
+  var ph="",ih="";
+  for(var i=1;i<=5;i++){
+    var pc=pal[i-1];var ps=ev.prob===i;var is=ev.imp===i;
+    ph+='<div class="eopt'+(ps?" sel":"")+'" onclick="selEval(\'prob\','+i+')" style="'+(ps?"--c:"+pc+";--bg:"+pc+"18":"")+'"><div class="eopt-n">'+i+'</div><div class="eopt-l">'+PROB_LABELS[i-1]+'</div></div>';
+    ih+='<div class="eopt'+(is?" sel":"")+'" onclick="selEval(\'imp\','+i+')"  style="'+(is?"--c:"+pc+";--bg:"+pc+"18":"")+'"><div class="eopt-n">'+i+'</div><div class="eopt-l">'+IMP_LABELS[i-1]+'</div></div>';
+  }
+  document.getElementById("prob-opts").innerHTML=ph;
+  document.getElementById("imp-opts").innerHTML=ih;
+  updateResult();
+}
+function selEval(type,val){if(!evaluations[currentRisk])evaluations[currentRisk]={};evaluations[currentRisk][type]=val;renderEvalOpts();}
+function updateResult(){
+  var ev=evaluations[currentRisk];var box=document.getElementById("result-box");
+  if(!ev||!ev.prob||!ev.imp){box.classList.remove("show");return;}
+  var sc=ev.prob*ev.imp;var lv=getLevel(sc);
+  box.classList.add("show");
+  document.getElementById("res-num").textContent=sc;document.getElementById("res-num").style.color=lv.color;
+  document.getElementById("res-lv").textContent=lv.label;document.getElementById("res-lv").style.background=lv.bg;document.getElementById("res-lv").style.color=lv.color;
+  document.getElementById("res-fill").style.width=(sc/25*100)+"%";document.getElementById("res-fill").style.background=lv.color;
+}
+function saveEval(){closeOverlay();if(currentView==="dashboard")renderDashboard();else if(currentView==="catalog")renderCatalog();else renderAssess();}
+function clearEval(){delete evaluations[currentRisk];renderEvalOpts();}
+function closeModalOverlay(e){if(e.target===document.getElementById("overlay"))closeOverlay();}
+function closeOverlay(){document.getElementById("overlay").classList.add("hidden");currentRisk=null;}
+
+show("home");
+</script>
+</body>
+</html>
